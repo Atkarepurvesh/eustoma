@@ -37,8 +37,13 @@ const CATEGORY_BG: Record<string, string> = {
 export default function Products() {
   const [, setLocation] = useLocation();
   const searchParams = new URLSearchParams(window.location.search);
-  const initialCategory = searchParams.get("category") || "";
+  const rawCategory = searchParams.get("category") || "";
   const initialSearch = searchParams.get("search") || "";
+
+  const CATEGORY_NAMES = ["Injection", "IV Infusion", "Tablet/Capsule", "Softgel", "Syrup", "Dry Powder", "External Use", "Eye Drops", "Drops", "Respules"];
+  const slugToName = (slug: string) =>
+    CATEGORY_NAMES.find(n => n.toLowerCase().replace(/\//g, "-").replace(/\s+/g, "-") === slug) ?? slug;
+  const initialCategory = CATEGORY_NAMES.includes(rawCategory) ? rawCategory : slugToName(rawCategory);
 
   const [category, setCategory] = useState(initialCategory);
   const [searchTerm, setSearchTerm] = useState(initialSearch);
@@ -162,16 +167,16 @@ export default function Products() {
               {categories?.map((cat) => (
                 <button
                   key={cat.slug}
-                  onClick={() => setCategory(cat.slug)}
+                  onClick={() => setCategory(cat.name)}
                   className={`w-full text-left px-3 py-2.5 text-sm rounded-xl transition-all font-medium flex items-center justify-between group ${
-                    category === cat.slug
+                    category === cat.name
                       ? "bg-[#0f2d6e] text-white shadow-md shadow-blue-900/20"
                       : "text-slate-600 hover:bg-slate-50 hover:text-[#0f2d6e]"
                   }`}
                 >
                   <span className="truncate pr-2">{cat.name}</span>
                   <span className={`text-[10px] px-1.5 py-0.5 rounded-full shrink-0 ${
-                    category === cat.slug ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"
+                    category === cat.name ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"
                   }`}>
                     {cat.count}
                   </span>

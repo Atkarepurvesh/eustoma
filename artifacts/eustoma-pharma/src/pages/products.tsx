@@ -70,10 +70,10 @@ export default function Products() {
   const { data: productData, isLoading } = useListProducts({
     category: category || undefined,
     search: debouncedSearch || undefined,
-    limit: 100
+    limit: 200
   }, {
     query: {
-      queryKey: getListProductsQueryKey({ category: category || undefined, search: debouncedSearch || undefined, limit: 100 }),
+      queryKey: getListProductsQueryKey({ category: category || undefined, search: debouncedSearch || undefined, limit: 200 }),
       keepPreviousData: true
     }
   });

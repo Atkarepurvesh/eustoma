@@ -235,7 +235,7 @@ async function seed() {
   console.log(`Seeding ${products.length} products with 60% price increase...`);
   
   const values = products.map(p => {
-    const exportPriceInr = p.mrpInr * 1.60;
+    const exportPriceInr = p.mrpInr * 1.40;
     const exportPriceUsd = exportPriceInr / 85;
     return {
       name: p.name,

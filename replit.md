@@ -37,7 +37,7 @@ Premium international pharmaceutical export website for EUSTOMA LABORATORIES PRI
 
 ## Architecture decisions
 
-- All product prices stored at base MRP; export price = MRP × 1.60 (60% increase), USD = exportPriceInr / 85. Calculated on insert/update in the API route.
+- All product prices stored at base MRP; export price = MRP × 1.40 (40% increase), USD = exportPriceInr / 85. Calculated on insert/update in the API route.
 - Firebase image support: `imageUrl` field on each product stores Firebase Storage path. Products without images show a category-based placeholder.
 - Product data is seeded from the full PDF catalog (192 products) — run seed-products script to re-seed if needed.
 - No dark mode — enforced by duplicating light mode values in `.dark` CSS block.
@@ -54,7 +54,7 @@ Premium international pharmaceutical export website for EUSTOMA LABORATORIES PRI
 
 ## User preferences
 
-- All prices increased by 60% from list MRP
+- All prices increased by 40% from list MRP
 - Light premium theme only (Royal Blue + Medical Green)
 - Firebase for product image management
 - No emojis in UI
@@ -63,7 +63,7 @@ Premium international pharmaceutical export website for EUSTOMA LABORATORIES PRI
 ## Gotchas
 
 - Google Fonts `@import url(...)` MUST be the very first line in `index.css` before `@import "tailwindcss"` — PostCSS fails silently otherwise
-- Price formula: exportPriceInr = mrpInr × 1.60; exportPriceUsd = exportPriceInr / 85
+- Price formula: exportPriceInr = mrpInr × 1.40; exportPriceUsd = exportPriceInr / 85
 - Re-run codegen after any OpenAPI spec change: `pnpm --filter @workspace/api-spec run codegen`
 
 ## Pointers

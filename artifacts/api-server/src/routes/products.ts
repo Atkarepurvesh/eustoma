@@ -61,7 +61,7 @@ router.get("/products", async (req, res) => {
 router.post("/products", async (req, res) => {
   try {
     const body = CreateProductBody.parse(req.body);
-    const exportPriceInr = body.mrpInr * 1.60;
+    const exportPriceInr = body.mrpInr * 1.40;
     const exportPriceUsd = exportPriceInr / 85;
 
     const [product] = await db.insert(productsTable).values({
@@ -108,8 +108,8 @@ router.patch("/products/:id", async (req, res) => {
     const updateData: Record<string, unknown> = { ...body };
     if (body.mrpInr !== undefined) {
       updateData.mrpInr = body.mrpInr.toString();
-      updateData.exportPriceInr = (body.mrpInr * 1.60).toFixed(2);
-      updateData.exportPriceUsd = ((body.mrpInr * 1.60) / 85).toFixed(2);
+      updateData.exportPriceInr = (body.mrpInr * 1.40).toFixed(2);
+      updateData.exportPriceUsd = ((body.mrpInr * 1.40) / 85).toFixed(2);
     }
 
     const [product] = await db.update(productsTable).set(updateData).where(eq(productsTable.id, id)).returning();

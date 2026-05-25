@@ -1,0 +1,306 @@
+ha to jo list me price hai na uske 60% increase karke website me add kar do aue ye promot me list ke pure products aa gaye hai kya ye batao plz Haan, ab aapka pharma ecommerce website properly structure ho sakta hai.
+Aapke PDF me categories already properly divided hain.
+
+Ab aapko professional ecommerce/database structure samjhaata hu.
+
+FINAL PROFESSIONAL CATEGORY STRUCTURE
+products/
+   injections/
+   iv-infusions/
+   tablets-capsules/
+   softgels/
+   syrups/
+   dry-powders/
+   external-use/
+   eye-drops/
+   drops/
+   respules/
+1. INJECTION SECTION
+
+Approx:
+
+45+ Products
+
+Examples:
+
+AMIMA-500
+AXTRON 1G
+CODEMA-1MIU
+GLUMA-600
+VANCOMA-1GM
+
+Firebase Storage Structure
+products/injections/amima-500.jpg
+products/injections/axtron-1g.jpg
+products/injections/codema-1miu.jpg
+Firestore Data Example
+{
+  "name": "AMIMA-500",
+  "category": "Injection",
+  "composition": "Amikacin Sulphate 500mg",
+  "pack": "2ml",
+  "mrp": "113",
+  "image": "injections/amima-500.jpg"
+}
+2. IV INFUSION SECTION
+
+Approx:
+
+5 Products
+
+Examples:
+
+EUSTOLID IV
+EUSTOMOX IV
+MALTOP IV
+
+Folder
+products/iv-infusions/eustomox-iv.jpg
+3. TABLETS/CAPSULES SECTION
+
+Approx:
+
+70+ Products
+
+Ye aapki biggest category hai.
+
+Examples:
+
+AZIMA-250
+EUSTOFEB-40
+ETIMA-P
+MALTOP-PLUS
+PANTONIM-40
+
+Folder
+products/tablets-capsules/azima-250.jpg
+products/tablets-capsules/eustofeb-40.jpg
+Firestore Example
+{
+  "name": "EUSTOFEB-40",
+  "category": "Tablet/Capsule",
+  "composition": "FEBUXOSTAT 40MG",
+  "pack": "10*10",
+  "mrp": "1110",
+  "image": "tablets-capsules/eustofeb-40.jpg"
+}
+4. SOFTGEL SECTION
+
+Approx:
+
+14 Products
+
+Examples:
+
+CODIMA SOFTGEL
+ESBON-60K
+LYCOMA-Q10
+
+Folder
+products/softgels/esbon-60k.jpg
+products/softgels/lycoma-q10.jpg
+5. SYRUP SECTION
+
+Approx:
+
+20+ Products
+
+Examples:
+
+BRAIN JUMP
+CYPOFIL
+LACTIMA
+
+Folder
+products/syrups/brain-jump.jpg
+products/syrups/cypofil.jpg
+6. DRY POWDER SECTION
+
+Approx:
+
+4 Products
+
+Examples:
+
+CODEMA DRINK
+ESBON-D3 SACHET
+PROTINAY
+
+Folder
+products/dry-powders/protinay.jpg
+7. EXTERNAL USE SECTION
+
+Approx:
+
+9 Products
+
+Examples:
+
+KETOMA SOAP
+CODEMA GARGLE
+DICLOMA GEL
+
+Folder
+products/external-use/dicloma-gel.jpg
+8. EYE DROPS SECTION
+
+Approx:
+
+5 Products
+
+Examples:
+
+CODEMA
+EUSTOMOX
+EUSTOMOX-KT
+
+Folder
+products/eye-drops/eustomox-kt.jpg
+9. DROPS SECTION
+
+Approx:
+
+3 Products
+
+Examples:
+
+EUSTOZYME
+IROROS-XT
+LYCOMA DHA
+
+Folder
+products/drops/lycoma-dha.jpg
+10. RESPULES SECTION
+
+Approx:
+
+3 Products
+
+Examples:
+
+BUDEWAY
+DULIN-3
+FLOHEAL
+
+Folder
+products/respules/budeway.jpg
+FINAL FIREBASE STRUCTURE
+FIREBASE STORAGE
+products/
+   injections/
+   iv-infusions/
+   tablets-capsules/
+   softgels/
+   syrups/
+   dry-powders/
+   external-use/
+   eye-drops/
+   drops/
+   respules/
+FIRESTORE DATABASE
+Collection:
+products
+Every Product Document
+{
+  "name": "AXTRON 1G INJ",
+  "category": "Injection",
+  "composition": "Ceftriaxone 1 gm",
+  "pack": "Single Vial",
+  "mrp": "62.32",
+  "image": "injections/axtron-1g.jpg"
+}
+WEBSITE PE KYA HOGA?
+User:
+“Injection” category pe click karega
+
+Website:
+
+Firestore se:
+category = Injection
+
+products fetch karegi.
+
+Fir Automatically:
+
+✅ Product image
+✅ Product name
+✅ MRP
+✅ Description
+✅ Inquiry button
+
+show honge.
+
+AAPKE WEBSITE ME FEATURES
+Categories
+
+✅ Injection
+✅ Tablets
+✅ Syrups
+✅ Eye Drops
+✅ Softgels
+
+Search
+
+Search by:
+
+Product name
+Composition
+Category
+Filters
+
+Filter by:
+
+Category
+Dosage form
+Pack type
+Inquiry Button
+
+Instead of checkout:
+
+“Send Inquiry”
+
+better rahega pharma B2B website ke liye.
+
+BEST IMAGE NAMING RULE
+Use:
+small-letters-with-dash.jpg
+
+Example:
+
+eustomox-kt.jpg
+pantonim-40.jpg
+AAPKO PRACTICALLY AB KYA KARNA HAI?
+STEP 1
+
+Product images collect karo.
+
+STEP 2
+
+Category-wise folders banao.
+
+STEP 3
+
+Firebase Storage me upload karo.
+
+STEP 4
+
+Firestore me product data add karo.
+
+STEP 5
+
+Lovable AI frontend connect karo.
+
+RESULT
+
+Aapka:
+
+Professional Pharma Ecommerce Catalog
+
+ready ho jayega with:
+✅ 150+ products
+✅ Dynamic categories
+✅ Search
+✅ Inquiry system
+✅ Firebase backend
+✅ Responsive design
+✅ Easy future scaling.

@@ -1,19 +1,22 @@
-# [Project name]
+# EUSTOMA PHARMA
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Premium international pharmaceutical export website for EUSTOMA LABORATORIES PRIVATE LIMITED, Bhopal, India.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/api-server run dev` — run the API server (port 8080)
+- `pnpm --filter @workspace/eustoma-pharma run dev` — run the frontend (port 22691)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `pnpm --filter @workspace/scripts run seed-products` — seed the full product catalog
+- Required env: `DATABASE_URL` — Postgres connection string (auto-provisioned)
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React + Vite, Tailwind CSS, Poppins font, Framer Motion
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
 - Validation: Zod (`zod/v4`), `drizzle-zod`
@@ -22,23 +25,46 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- DB schema: `lib/db/src/schema/products.ts` — products + inquiries tables
+- API spec: `lib/api-spec/openapi.yaml`
+- Generated hooks: `lib/api-client-react/src/generated/api.ts`
+- API routes: `artifacts/api-server/src/routes/` (products.ts, inquiries.ts)
+- Frontend: `artifacts/eustoma-pharma/src/`
+  - Pages: home.tsx, about.tsx, products.tsx, certifications.tsx, catalogue.tsx, contact.tsx, admin.tsx
+  - Theme: `src/index.css` — Royal Blue (#1e40af) + Medical Green (#15803d) light theme
+- Seed script: `scripts/src/seed-products.ts`
+- Logo: `attached_assets/194604_1779702186365.png`
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- All product prices stored at base MRP; export price = MRP × 1.60 (60% increase), USD = exportPriceInr / 85. Calculated on insert/update in the API route.
+- Firebase image support: `imageUrl` field on each product stores Firebase Storage path. Products without images show a category-based placeholder.
+- Product data is seeded from the full PDF catalog (192 products) — run seed-products script to re-seed if needed.
+- No dark mode — enforced by duplicating light mode values in `.dark` CSS block.
+- B2B inquiry model: no shopping cart checkout, just "Send Inquiry" and WhatsApp buttons per product.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Homepage with hero, live stats (192 products, 10 categories, 45 export countries), featured products, global export highlights
+- Products page: full searchable/filterable catalog by category (Injection, IV Infusion, Tablet/Capsule, Softgel, Syrup, Dry Powder, External Use, Eye Drops, Drops, Respules)
+- About Us, Certifications, Catalogue (print/download view), Contact pages
+- Admin page to view inquiries
+- All prices shown in USD (export price = MRP × 1.60 / 85)
+- Firebase image support per product (dynamic imageUrl field)
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- All prices increased by 60% from list MRP
+- Light premium theme only (Royal Blue + Medical Green)
+- Firebase for product image management
+- No emojis in UI
+- B2B export catalog — inquiry-based, not direct checkout
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Google Fonts `@import url(...)` MUST be the very first line in `index.css` before `@import "tailwindcss"` — PostCSS fails silently otherwise
+- Price formula: exportPriceInr = mrpInr × 1.60; exportPriceUsd = exportPriceInr / 85
+- Re-run codegen after any OpenAPI spec change: `pnpm --filter @workspace/api-spec run codegen`
 
 ## Pointers
 

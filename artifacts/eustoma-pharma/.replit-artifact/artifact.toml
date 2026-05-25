@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "EUSTOMA PHARMA"
+version = "1.0.0"
+id = "artifacts/eustoma-pharma"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22691
+
+[services.development]
+run = "pnpm --filter @workspace/eustoma-pharma run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/eustoma-pharma", "run", "build" ]
+publicDir = "artifacts/eustoma-pharma/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22691"
+BASE_PATH = "/"

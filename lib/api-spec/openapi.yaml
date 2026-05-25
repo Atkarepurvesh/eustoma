@@ -1,22 +1,26 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: EUSTOMA PHARMA API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: products
+    description: Product operations
+  - name: categories
+    description: Category operations
+  - name: inquiries
+    description: Inquiry operations
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +28,168 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /products:
+    get:
+      operationId: listProducts
+      tags: [products]
+      summary: List all products
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+      responses:
+        "200":
+          description: Product list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductListResponse"
+    post:
+      operationId: createProduct
+      tags: [products]
+      summary: Create a product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "201":
+          description: Created product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+  /products/{id}:
+    get:
+      operationId: getProduct
+      tags: [products]
+      summary: Get product by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateProduct
+      tags: [products]
+      summary: Update product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductUpdate"
+      responses:
+        "200":
+          description: Updated product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+    delete:
+      operationId: deleteProduct
+      tags: [products]
+      summary: Delete product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+  /categories:
+    get:
+      operationId: listCategories
+      tags: [categories]
+      summary: List product categories with counts
+      responses:
+        "200":
+          description: Category list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+  /inquiries:
+    post:
+      operationId: createInquiry
+      tags: [inquiries]
+      summary: Submit product inquiry or contact form
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InquiryInput"
+      responses:
+        "201":
+          description: Inquiry submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Inquiry"
+    get:
+      operationId: listInquiries
+      tags: [inquiries]
+      summary: List all inquiries (admin)
+      responses:
+        "200":
+          description: Inquiry list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Inquiry"
+  /stats:
+    get:
+      operationId: getStats
+      tags: [products]
+      summary: Get website stats (product counts, categories, countries)
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Stats"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +197,174 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
-
+      required: [status]
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        composition:
+          type: string
+        category:
+          type: string
+        subcategory:
+          type: ["string", "null"]
+        pack:
+          type: string
+        packType:
+          type: string
+        mrpInr:
+          type: number
+        exportPriceInr:
+          type: number
+        exportPriceUsd:
+          type: number
+        imageUrl:
+          type: ["string", "null"]
+        moq:
+          type: ["string", "null"]
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+      required: [id, name, composition, category, pack, packType, mrpInr, exportPriceInr, exportPriceUsd, isActive]
+    ProductInput:
+      type: object
+      properties:
+        name:
+          type: string
+        composition:
+          type: string
+        category:
+          type: string
+        subcategory:
+          type: string
+        pack:
+          type: string
+        packType:
+          type: string
+        mrpInr:
+          type: number
+        imageUrl:
+          type: string
+        moq:
+          type: string
+      required: [name, composition, category, pack, packType, mrpInr]
+    ProductUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        composition:
+          type: string
+        category:
+          type: string
+        subcategory:
+          type: string
+        pack:
+          type: string
+        packType:
+          type: string
+        mrpInr:
+          type: number
+        imageUrl:
+          type: string
+        moq:
+          type: string
+        isActive:
+          type: boolean
+    ProductListResponse:
+      type: object
+      properties:
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/Product"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+      required: [products, total, page, limit]
+    Category:
+      type: object
+      properties:
+        name:
+          type: string
+        slug:
+          type: string
+        count:
+          type: integer
+        description:
+          type: ["string", "null"]
+      required: [name, slug, count]
+    InquiryInput:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: ["string", "null"]
+        company:
+          type: ["string", "null"]
+        country:
+          type: ["string", "null"]
+        message:
+          type: string
+        productIds:
+          type: array
+          items:
+            type: integer
+        inquiryType:
+          type: string
+          enum: [general, product, export, rfq]
+      required: [name, email, message, inquiryType]
+    Inquiry:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: ["string", "null"]
+        company:
+          type: ["string", "null"]
+        country:
+          type: ["string", "null"]
+        message:
+          type: string
+        productIds:
+          type: array
+          items:
+            type: integer
+        inquiryType:
+          type: string
+        status:
+          type: string
+        createdAt:
+          type: string
+      required: [id, name, email, message, inquiryType, status, createdAt]
+    Stats:
+      type: object
+      properties:
+        totalProducts:
+          type: integer
+        totalCategories:
+          type: integer
+        totalInquiries:
+          type: integer
+        exportCountries:
+          type: integer
+        categoryCounts:
+          type: array
+          items:
+            $ref: "#/components/schemas/Category"
+      required: [totalProducts, totalCategories, totalInquiries, exportCountries, categoryCounts]

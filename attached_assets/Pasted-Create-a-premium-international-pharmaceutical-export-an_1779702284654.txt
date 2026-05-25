@@ -1,0 +1,685 @@
+Create a premium international pharmaceutical export and ecommerce platform for “EUSTOMA PHARMA”.
+
+BRAND IDENTITY
+
+The website should feel like:
+
+Premium pharmaceutical company
+
+Global healthcare exporter
+
+International B2B ecommerce platform
+
+Luxury pharma brand
+
+Trusted worldwide healthcare company
+
+Modern medical technology company
+
+COLOR THEME
+
+Use a PREMIUM LIGHT THEME.
+
+Primary Colors:
+
+Royal Blue
+
+Medical Green
+
+White
+
+Soft Gray
+
+Light Cyan Highlights
+
+UI should feel:
+
+Clean
+
+Premium
+
+Soft
+
+Corporate
+
+International
+
+Elegant
+
+Avoid dark theme.
+
+Use:
+
+Light backgrounds
+
+Soft glassmorphism
+
+White premium cards
+
+Smooth gradients
+
+Luxury healthcare design
+
+DESIGN STYLE
+
+Use:
+
+Premium glassmorphism
+
+Floating cards
+
+Soft shadows
+
+Rounded premium cards
+
+Modern typography
+
+Smooth animations
+
+Floating medical particles
+
+DNA animations
+
+Molecule animations
+
+Medical futuristic UI
+
+Luxury healthcare ecommerce feel
+
+Fonts:
+
+Poppins
+
+Inter
+
+Montserrat
+
+MAIN WEBSITE STRUCTURE
+
+Home
+
+About Us
+
+Product Categories
+
+Global Export
+
+Ecommerce Store
+
+RFQ System
+
+International Distribution
+
+Certifications
+
+Contact Us
+
+HOMEPAGE
+
+Create a premium pharma homepage.
+
+Hero Section:
+
+Global medical background
+
+Animated world map
+
+Pharma export visuals
+
+Medical animations
+
+International healthcare branding
+
+Hero Heading:“Trusted Worldwide Healthcare Excellence”
+
+Hero Buttons:
+
+Explore Products
+
+Add to Quote
+
+Contact Export Team
+
+Send Inquiry
+
+Add:
+
+Animated statistics
+
+Export countries counter
+
+Products counter
+
+Worldwide clients section
+
+Healthcare excellence section
+
+PREMIUM HOMEPAGE SLIDERS
+
+Create multiple premium sliders.
+
+Country Export SliderShow:
+
+USA
+
+UAE
+
+UK
+
+Germany
+
+Africa
+
+Europe
+
+Asia
+
+Each slide should show:
+
+Country flag
+
+Pharma export visuals
+
+Shipping routes
+
+Healthcare distribution
+
+Medical supply visuals
+
+Product Category SliderShow:
+
+Injections
+
+Tablets
+
+Syrups
+
+Softgels
+
+Eye Drops
+
+Respules
+
+Global Distribution SliderShow:
+
+Air Cargo
+
+Sea Cargo
+
+DHL
+
+FedEx
+
+Export containers
+
+Pharma packaging
+
+PRODUCT CATEGORY STRUCTURE
+
+Create detailed category divisions.
+
+INJECTIONSSubcategories:
+
+Antibiotic Injections
+
+ICU Injections
+
+Critical Care
+
+Painkiller Injections
+
+Neuro Injections
+
+Gynae Injections
+
+Products:
+
+AXTRON 1G
+
+AXTRON-S
+
+CODEMA-1MIU
+
+CODEMA-2MIU
+
+CODEMA-3MIU
+
+CODEMA-4.5MIU
+
+PRITAX 1.125G
+
+PRITAX 2.250G
+
+PRITAX 4.5G
+
+VANCOMA-1GM
+
+TGMA-50
+
+GLUMA-600
+
+IROROS-5MI
+
+EUSTAM-500
+
+ETOXIL-1.2GM
+
+EUSTONATE-60
+
+EUSTONATE-120
+
+EUSTOGEST-500
+
+M-SHOLE 1GM
+
+M-SHOLE 40MG
+
+EUSTOMER 1GM
+
+EUSTOMER-S 1.5
+
+TABLETS & CAPSULESSubcategories:
+
+Antibiotics
+
+Pain Management
+
+Gastro
+
+Neuro
+
+Respiratory
+
+Women's Health
+
+Supplements
+
+Products:
+
+AZIMA-250
+
+AZIMA-500
+
+ETOXIL-625
+
+ETOXIL-1GM
+
+ESTEXIM-LB
+
+ESTEXIM-SB
+
+EUSTOPOD-200
+
+EUSTOPOD-CV
+
+EUSTOPOD-O
+
+LEVOFIL-500
+
+LEVOFIL-750
+
+EUSTOMOX-400
+
+EUSTOLID-600
+
+RIFAMA-200
+
+RIFAMA-400
+
+RIFAMA-550
+
+EUSTOPRE
+
+EUSTOPRE-M
+
+EUSTOPRE-NT
+
+EUSTOPAM
+
+ETIMA-P
+
+MALTOP-SP
+
+MALTOP-MR
+
+MALTOP-PLUS
+
+MALTOP-650
+
+MALTOP-COLD
+
+PANTONIM-40
+
+PANTONIM-D
+
+PANTONIM DSR
+
+PANTONIM L
+
+IROROS
+
+IROROS-XT
+
+LYCOMA
+
+LYCOMA-G
+
+METHYMA-PLUS
+
+SOFTGELS
+
+Products:
+
+CODIMA SOFTGEL
+
+CODIMA-PRO 100
+
+CODIMA-PRO 200
+
+CODIMA-PRO 300
+
+CODIMA-PRO 400
+
+ESBON-60K
+
+ESBON-M
+
+ESBON-K27
+
+LYCOMA-SG
+
+LYCOMA-4G
+
+LYCOMA-12G
+
+LYCOMA-Q10
+
+SYRUPS & SUSPENSIONS
+
+Subcategories:
+
+Cough Syrups
+
+Pediatric
+
+Digestive
+
+Nutrition
+
+Products:
+
+BRAIN JUMP
+
+CODEMA-O
+
+CYPOFIL
+
+LYCOMA SYP
+
+LYCOMA-PLUS
+
+IROROS SYP
+
+EUSTOZYME
+
+EUSTASIUM
+
+EUSTOPLEX
+
+ESBON SYP
+
+EUSTODRYL
+
+EUSTO-T
+
+EUSTO-D
+
+EUSTO-LS
+
+EUSTO-P
+
+EUSTO-P DS
+
+LACTIMA
+
+URIMA
+
+DRY POWDERS
+
+EXTERNAL USE
+
+EYE DROPS
+
+DROPS
+
+RESPULES
+
+Create premium category pages for all.
+
+PREMIUM PRODUCT CARD UI
+
+Each product card should show:
+
+Product image
+
+Product name
+
+Composition
+
+Pack size
+
+MOQ
+
+Export price in USD
+
+Add to Cart
+
+Add to Quote
+
+RFQ button
+
+WhatsApp Inquiry
+
+Available countries
+
+Export badge
+
+WHO-GMP style badge
+
+Use:
+
+Hover animations
+
+Glow effects
+
+Premium shadow effects
+
+Smooth transitions
+
+EXPORT PRICE LOGIC
+
+Use international export pricing.
+
+Formula:Export Price INR = MRP × 1.5
+
+Then:USD Price = Export Price INR ÷ 85
+
+Show:
+
+USD pricing only
+
+MOQ pricing
+
+Distributor pricing
+
+Bulk pricing
+
+ADD TO CART + RFQ SYSTEM
+
+Enable BOTH:
+
+Add to Cart
+
+Add to Quote
+
+Cart should support:
+
+MOQ quantities
+
+Bulk quantities
+
+RFQ requests
+
+Instead of direct payment:Use:
+
+Inquiry based checkout
+
+Export quotation system
+
+Distributor inquiry
+
+SHIPMENT RULES
+
+Shipment unlock only if:Order value > ₹1,00,000 INR equivalent.
+
+Before threshold:Show:“Minimum international shipment value required for export dispatch.”
+
+After threshold:Enable:
+
+DHL
+
+FedEx
+
+Air Cargo
+
+Sea Cargo
+
+Shipping depends on:
+
+Country
+
+Weight
+
+Volume
+
+Courier
+
+FIREBASE INTEGRATION
+
+Use Firebase for:
+
+Product database
+
+Product images
+
+Authentication
+
+Inquiry forms
+
+RFQ system
+
+Admin dashboard
+
+Export requests
+
+FIREBASE IMAGE SYSTEM
+
+All product images should load dynamically from Firebase Storage.
+
+Firebase Structure:
+
+products/injections/tablets/syrups/softgels/eye-drops/respules/
+
+Each product should contain:
+
+{name: "",category: "",subcategory: "",composition: "",pack: "",export_price_usd: "",moq: "",image_url: "",country_availability: [],shipping_supported: true}
+
+Use:image_url
+
+to dynamically display images inside product cards.
+
+GLOBAL EXPORT SECTION
+
+Create a premium export section.
+
+Show:
+
+International pharmaceutical exports
+
+Global healthcare distribution
+
+Worldwide medical supply
+
+Bulk pharma export solutions
+
+International distributor network
+
+Add:
+
+Animated world map
+
+Export routes
+
+Country-wise supply
+
+Pharma container visuals
+
+Air shipment visuals
+
+Cargo animations
+
+ADMIN DASHBOARD
+
+Create advanced admin dashboard.
+
+Features:
+
+Add products
+
+Upload Firebase images
+
+Manage categories
+
+Manage export pricing
+
+Manage RFQs
+
+Manage shipping rules
+
+Manage courier pricing
+
+Manage countries
+
+Manage inquiries
+
+Update MOQ
+
+SEO
+
+Create:
+
+Pharma SEO
+
+Product schema
+
+Export SEO
+
+International keywords
+
+Google optimization
+
+FINAL LOOK
+
+The final website should look like:
+
+Global pharmaceutical export company
+
+International B2B healthcare marketplace
+
+Premium medical ecommerce ecosystem
+
+Modern pharma technology platform
+
+International wholesale medicine company
+
+Luxury healthcare export brand
